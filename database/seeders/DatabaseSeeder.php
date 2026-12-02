@@ -25,15 +25,13 @@ class DatabaseSeeder extends Seeder
         ]);
         // Customer::factory(10)->create();
         // Purchase::factory(10)->create();
-        User::query()->create([
-            'name' => 'Francia Jamir',
-            'email' => 'franciajamir@gmail.com',
-            'password' => bcrypt('12345'),
-        ]);
-        User::query()->create([
-            'name' => 'Danny Olivera',
-            'email' => 'dannyoliveradev@gmail.com',
-            'password' => bcrypt('12345678'),
-        ]);
+        // Usuario demo solo en local. En producción crea el tuyo con:
+        // php artisan make:filament-user
+        if (app()->environment('local')) {
+            User::query()->updateOrCreate(
+                ['email' => 'admin@example.com'],
+                ['name' => 'Demo Admin', 'password' => bcrypt('password')],
+            );
+        }
     }
 }

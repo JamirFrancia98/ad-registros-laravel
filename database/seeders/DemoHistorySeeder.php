@@ -108,8 +108,9 @@ class DemoHistorySeeder extends Seeder
                     // Cliente (DNI único)
                     $dni = $this->uniqueDni();
                     $customer = Customer::firstOrCreate(
-                        ['dni' => $dni],
+                        ['document_number' => $dni],
                         [
+                            'document_type' => 'DNI',
                             'first_name' => $faker->firstName(),
                             'last_name'  => $faker->lastName(),
                             'email'      => (random_int(0,100) < 55) ? $faker->safeEmail() : null,
