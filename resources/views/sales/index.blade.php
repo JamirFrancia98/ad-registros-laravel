@@ -77,7 +77,7 @@
             $customer = $s->customer;
 
             $cliente = trim(($customer?->first_name ?? '').' '.($customer?->last_name ?? ''));
-            $dni = $customer?->dni ?? null;
+            $dni = $customer?->document_number ?? null;
 
             $fecha = $s->sold_at ? \Illuminate\Support\Carbon::parse($s->sold_at)->format('Y-m-d') : '—';
           @endphp

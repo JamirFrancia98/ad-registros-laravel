@@ -35,7 +35,7 @@ class SaleController extends Controller
                     ->orWhereHas('customer', function ($c) use ($q) {
                         $c->where('first_name', 'like', "%{$q}%")
                           ->orWhere('last_name', 'like', "%{$q}%")
-                          ->orWhere('dni', 'like', "%{$q}%")
+                          ->orWhere('document_number', 'like', "%{$q}%")
                           ->orWhere('phone', 'like', "%{$q}%");
                     });
                 });
@@ -84,11 +84,12 @@ class SaleController extends Controller
 
         return DB::transaction(function () use ($data) {
 
-            // 1) Cliente: se crea o se reutiliza por DNI (dni es UNIQUE)
-            $customer = Customer::where('dni', $data['dni'])->first();
+            // 1) Cliente: se crea o se reutiliza por DNI (document_number es UNIQUE)
+            $customer = Customer::where('document_number', $data['dni'])->first();
             if (!$customer) {
                 $customer = new Customer();
-                $customer->dni = $data['dni']; // obligatorio
+                $customer->document_number = $data['dni']; // obligatorio
+                $customer->document_type   = 'DNI';
             }
 
             // Actualizamos datos “suaves” (si el cliente ya existía, se refresca info)
@@ -222,7 +223,8 @@ class SaleController extends Controller
                 $customer = new Customer();
             }
 
-            $customer->dni        = $data['dni'];
+            $customer->document_number = $data['dni'];
+            $customer->document_type   = $customer->document_type ?: 'DNI';
             $customer->first_name = $data['first_name'];
             $customer->last_name  = $data['last_name'];
             $customer->email      = $data['email'] ?? null;

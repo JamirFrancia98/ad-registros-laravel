@@ -28,8 +28,9 @@ class DemoSalesSeeder extends Seeder
 
         foreach ($docs as $i => $dni) {
             $customers[] = Customer::firstOrCreate(
-                ['dni' => $dni],
+                ['document_number' => $dni],
                 [
+                    'document_type' => 'DNI',
                     'first_name' => 'Cliente' . ($i+1),
                     'last_name' => 'Demo',
                     'email' => null,

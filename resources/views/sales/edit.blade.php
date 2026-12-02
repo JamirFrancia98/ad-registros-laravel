@@ -12,7 +12,7 @@
   $c = $sale->customer;
   $fn = old('first_name', $c->first_name ?? '');
   $ln = old('last_name',  $c->last_name ?? '');
-  $dni = old('dni', $c->dni ?? '');
+  $dni = old('dni', $c->document_number ?? '');
   $ph = old('phone', $c->phone ?? '');
   $sa = old('sold_at', $sale->sold_at ?? '');
   $sp = old('sold_price', $sale->sold_price ?? '');
@@ -84,7 +84,7 @@
 
         <div>
           <label class="mb-2 block text-sm font-bold text-bgray-900 dark:text-white">DNI (único)</label>
-          <input name="dni" value="{{ old('dni', $c->dni ?? '') }}"
+          <input name="dni" value="{{ old('dni', $c->document_number ?? '') }}"
             class="h-[56px] w-full rounded-lg bg-bgray-100 px-4 text-bgray-700 outline-none dark:bg-darkblack-500 dark:text-white" />
           @error('dni')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
         </div>
